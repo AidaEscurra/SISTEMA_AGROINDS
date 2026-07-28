@@ -168,7 +168,37 @@ public class PersonaController implements InterfaceABM {
 	public void guardar() {
 		//Validación de campo obligatorio
 		if(this.vista.getTfNombre().getText().trim().isEmpty()) {
-			JOptionPane.showMessageDialog(null, "El nombre es un campo obligatorio");
+			JOptionPane.showMessageDialog(null, "El nombre es un campo obligatorio.");
+			return;
+		}
+		
+		if(this.vista.getTfApellido().getText().trim().isEmpty()) {
+			JOptionPane.showMessageDialog(null, "Debe ingresar el Apellido.");
+			return;
+		}
+		
+		if(this.vista.getTfDocumento().getText().trim().isEmpty()) {
+			JOptionPane.showMessageDialog(null, "Debe ingresar el Número de Documento.");
+			return;
+		}
+		
+		if(this.vista.getTfFechaNacimiento().getText().trim().isEmpty()) {
+			JOptionPane.showMessageDialog(null, "Debe ingresar la Fecha de Nacimiento.");
+			return;
+		}
+		
+		if(this.vista.getTfTelefono().getText().trim().isEmpty()) {
+			JOptionPane.showMessageDialog(null, "Debe ingresar el Número de Teléfono.");
+			return;
+		}
+		
+		if(this.vista.getTfCorreo().getText().trim().isEmpty()) {
+			JOptionPane.showMessageDialog(null, "Debe ingresar el Correo Electrónico.");
+			return;
+		}
+		
+		if(this.vista.getTfDireccion().getText().trim().isEmpty()) {
+			JOptionPane.showMessageDialog(null, "Debe ingresar la Dirección.");
 			return;
 		}
 		
