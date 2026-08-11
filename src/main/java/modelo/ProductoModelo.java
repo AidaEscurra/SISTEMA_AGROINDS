@@ -28,7 +28,7 @@ public class ProductoModelo {
 	@Column(name = "prod_estado", nullable = false)
 	private boolean estado;
 
-	// Constructor vacío obligatorio para Hibernate
+	// Constructor vacío
 	public ProductoModelo() {
 		super();
 	}
@@ -73,4 +73,10 @@ public class ProductoModelo {
 	public void setEstado(boolean estado) {
 		this.estado = estado;
 	}
+
+	@Override
+	public String toString() {
+		return nombreProducto != null ? nombreProducto : "";
+	}
+
 }

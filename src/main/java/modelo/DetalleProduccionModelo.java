@@ -13,58 +13,58 @@ import jakarta.persistence.Table;
 @Table(name = "tb_detalle_produccion")
 public class DetalleProduccionModelo {
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "det_id")
-    private Long idDetalle;
+	@Id
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
+	@Column(name = "det_id")
+	private Long idDetalle;
 
-    // Muchos detalles pertenecen a una sola producción
-    @ManyToOne
-    @JoinColumn(name = "prod_id", nullable = false)
-    private ProduccionModelo produccion;
+	// Muchos detalles pertenecen a una sola producción
+	@ManyToOne
+	@JoinColumn(name = "prod_id", nullable = false)
+	private ProduccionModelo produccion;
 
-    // Muchos detalles pueden usar la misma materia prima
-    @ManyToOne
-    @JoinColumn(name = "mat_id", nullable = false)
-    private MateriaPrimaModelo materiaPrima;
+	// Muchos detalles pueden usar la misma materia prima
+	@ManyToOne
+	@JoinColumn(name = "mat_id", nullable = false)
+	private MateriaPrimaModelo materiaPrima;
 
-    @Column(name = "det_cantidad_utilizada", nullable = false)
-    private Double cantidadUtilizada;
+	@Column(name = "det_cantidad_utilizada", nullable = false)
+	private Double cantidadUtilizada;
 
-    public DetalleProduccionModelo() {
-        super();
-    }
+	public DetalleProduccionModelo() {
+		super();
+	}
 
-    // Getters y Setters
-    public Long getIdDetalle() {
-        return idDetalle;
-    }
+	// Getters y Setters
+	public Long getIdDetalle() {
+		return idDetalle;
+	}
 
-    public void setIdDetalle(Long idDetalle) {
-        this.idDetalle = idDetalle;
-    }
+	public void setIdDetalle(Long idDetalle) {
+		this.idDetalle = idDetalle;
+	}
 
-    public ProduccionModelo getProduccion() {
-        return produccion;
-    }
+	public ProduccionModelo getProduccion() {
+		return produccion;
+	}
 
-    public void setProduccion(ProduccionModelo produccion) {
-        this.produccion = produccion;
-    }
+	public void setProduccion(ProduccionModelo produccion) {
+		this.produccion = produccion;
+	}
 
-    public MateriaPrimaModelo getMateriaPrima() {
-        return materiaPrima;
-    }
+	public MateriaPrimaModelo getMateriaPrima() {
+		return materiaPrima;
+	}
 
-    public void setMateriaPrima(MateriaPrimaModelo materiaPrima) {
-        this.materiaPrima = materiaPrima;
-    }
+	public void setMateriaPrima(MateriaPrimaModelo materiaPrima) {
+		this.materiaPrima = materiaPrima;
+	}
 
-    public Double getCantidadUtilizada() {
-        return cantidadUtilizada;
-    }
+	public Double getCantidadUtilizada() {
+		return cantidadUtilizada;
+	}
 
-    public void setCantidadUtilizada(Double cantidadUtilizada) {
-        this.cantidadUtilizada = cantidadUtilizada;
-    }
+	public void setCantidadUtilizada(Double cantidadUtilizada) {
+		this.cantidadUtilizada = cantidadUtilizada;
+	}
 }

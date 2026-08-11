@@ -45,9 +45,9 @@ public class PersonaVista extends JDialogGenerico {
 
 	public PersonaVista() {
 		getPanelFormulario().setSize(483, 573);
-		getPanelFormulario().setLocation(38, 101);
+		getPanelFormulario().setLocation(10, 101);
 
-		// <--- AGREGADOS: Etiquetas con JLabelGenerico
+		// Etiquetas con JLabelGenerico
 		JLabelGenerico lblgnrcFecha = new JLabelGenerico((String) null);
 		lblgnrcFecha.setText("Fecha Registro:");
 		lblgnrcFecha.setBounds(10, 11, 105, 44);
@@ -88,7 +88,7 @@ public class PersonaVista extends JDialogGenerico {
 		lblgnrcDireccion.setBounds(10, 327, 105, 44);
 		getPanelFormulario().add(lblgnrcDireccion);
 
-		// <--- AGREGADOS: Campos de texto en el formulario
+		// Campos de texto en el formulario
 		tfFecha = new JFormattedTextField(FechaUtil.getFormatoFecha());
 		tfFecha.setBounds(184, 24, 111, 24);
 		getPanelFormulario().add(tfFecha);

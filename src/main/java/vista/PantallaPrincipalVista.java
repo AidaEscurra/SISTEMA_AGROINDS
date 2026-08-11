@@ -16,17 +16,17 @@ public class PantallaPrincipalVista extends JFrame {
 
 	private static final long serialVersionUID = 1L;
 
-	// Usamos tu panel personalizado con la imagen de fondo
+	// panel personalizado con la imagen de fondo
 	private JPanelPersonalizado panelPersonalizado = new JPanelPersonalizado("fondo_pantalla.jpg");
 
-	// Items de Menú adaptados a tu sistema agroindustrial
+	// Items de Menú adaptados
 	private JMenuIntemPersonalizado mPersonas;
 	private JMenuIntemPersonalizado mFuncionarios;
 	private JMenuIntemPersonalizado mMateriaPrima;
 	private JMenuIntemPersonalizado mProductos;
 	private JMenuIntemPersonalizado mProduccion;
 
-	// Botones de Acceso Directo adaptados
+	// Botones de Acceso Directo
 	private JButtonAccesoDirecto btnFuncionario;
 	private JButtonAccesoDirecto btnMateriaPrima;
 	private JButtonAccesoDirecto btnProduccion;
@@ -45,7 +45,7 @@ public class PantallaPrincipalVista extends JFrame {
 	}
 
 	public PantallaPrincipalVista() {
-		// Configuración básica de la ventana (Tamaño extendido)
+		// Configuración de la ventana
 		setBounds(100, 100, 1920, 1080);
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		setTitle("Sistema de Gestión Agroindustrial - Panel Principal");
@@ -53,7 +53,7 @@ public class PantallaPrincipalVista extends JFrame {
 		JMenuBar menuBar = new JMenuBar();
 		setJMenuBar(menuBar);
 
-		// 1. MENÚ REGISTROS (Para cargar datos base)
+		// 1. MENÚ REGISTROS
 		JMenu mnRegistros = new JMenu("Registros");
 		menuBar.add(mnRegistros);
 

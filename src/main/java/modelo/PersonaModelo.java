@@ -1,6 +1,8 @@
 package modelo;
 
 import java.time.LocalDate;
+import java.util.Objects;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -11,35 +13,41 @@ import jakarta.persistence.Table;
 @Entity
 @Table(name = "tb_persona")
 public class PersonaModelo {
+
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Integer id;
-	
+
 	@Column(length = 100, nullable = false)
 	private String nombre;
-	
+
 	@Column(length = 100, nullable = false)
 	private String apellido;
-	
+
 	@Column(length = 50, nullable = false, unique = true)
 	private String documento;
-	
+
 	@Column
 	private String telefono;
-	
+
 	@Column
 	private String correo;
-	
+
 	@Column
 	private String direccion;
-	
+
 	@Column
 	private LocalDate fechaNacimiento;
-	
+
 	@Column
 	private LocalDate fechaRegistro;
-	
 
+	// Constructor vacío obligatorio
+	public PersonaModelo() {
+		super();
+	}
+
+	// Getters y Setters
 	public Integer getId() {
 		return id;
 	}
@@ -112,4 +120,26 @@ public class PersonaModelo {
 		this.fechaRegistro = fechaRegistro;
 	}
 
+	@Override
+	public String toString() {
+		if (this.nombre != null && this.apellido != null) {
+			return this.nombre + " " + this.apellido;
+		}
+		return "";
+	}
+
+	@Override
+	public boolean equals(Object obj) {
+		if (this == obj)
+			return true;
+		if (obj == null || getClass() != obj.getClass())
+			return false;
+		PersonaModelo other = (PersonaModelo) obj;
+		return Objects.equals(id, other.id);
+	}
+
+	@Override
+	public int hashCode() {
+		return Objects.hash(id);
+	}
 }
