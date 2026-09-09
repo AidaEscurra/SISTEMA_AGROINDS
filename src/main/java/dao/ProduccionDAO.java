@@ -1,5 +1,7 @@
 package dao;
 
+import modelo.DetalleProduccionModelo;
+import modelo.MateriaPrimaModelo;
 import modelo.ProduccionModelo;
 import util.HibernateUtil;
 
@@ -58,5 +60,41 @@ public class ProduccionDAO {
 			session.close();
 		}
 		return lista;
+	}
+
+	// MÉTODO TRANSACCIONAL PARA PROCESAR PRODUCCIÓN Y REBAJAR STOCK
+	public void guardarTransaccional(ProduccionModelo produccion) throws Exception {
+		Transaction tx = null;
+		try (Session session = HibernateUtil.getSessionFactory().openSession()) {
+			tx = session.beginTransaction();
+
+			// 1. Validar y descontar stock de cada materia prima en el detalle
+			for (DetalleProduccionModelo detalle : produccion.getDetalles()) {
+				MateriaPrimaModelo mp = session.get(MateriaPrimaModelo.class,
+						detalle.getMateriaPrima().getIdMateriaPrima());
+
+				if (mp == null) {
+					throw new Exception("Materia prima no encontrada en la base de datos.");
+				}
+
+				if (mp.getStockActual() < detalle.getCantidadUtilizada()) {
+					throw new Exception("Stock insuficiente para: " + mp.getNombre() + ". Disponible: "
+							+ mp.getStockActual() + " " + mp.getUnidadMedida());
+				}
+
+				// Restar stock actual de la materia prima
+				mp.setStockActual(mp.getStockActual() - detalle.getCantidadUtilizada());
+				session.merge(mp);
+			}
+
+			// 2. Guardar cabecera y detalles en un solo paso gracias a CascadeType.ALL
+			session.persist(produccion);
+
+			tx.commit(); // Confirmar la transacción completa
+		} catch (Exception e) {
+			if (tx != null)
+				tx.rollback(); // Revertir cambios si hay algún error
+			throw e;
+		}
 	}
 }

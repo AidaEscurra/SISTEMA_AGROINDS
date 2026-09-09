@@ -142,4 +142,8 @@ public class PersonaModelo {
 	public int hashCode() {
 		return Objects.hash(id);
 	}
+
+	public String getCi() {
+    return documento; // O 'return cedula;' según el nombre exacto de tu variable
+}
 }

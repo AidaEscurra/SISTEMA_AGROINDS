@@ -39,6 +39,7 @@ public class ProductoVista extends JDialogGenerico {
 	}
 
 	public ProductoVista() {
+		getPanelFormulario().setBounds(10, 101, 496, 572);
 		setTitle("Gestión de Productos");
 
 		// Label y TextField Nombre Producto
@@ -48,7 +49,7 @@ public class ProductoVista extends JDialogGenerico {
 		getPanelFormulario().add(lblNombre);
 
 		tfNombreProducto = new JtextFieldGenerico();
-		tfNombreProducto.setBounds(162, 30, 343, 25);
+		tfNombreProducto.setBounds(143, 30, 343, 25);
 		getPanelFormulario().add(tfNombreProducto);
 
 		// Label y TextField Tipo Producto
@@ -58,7 +59,7 @@ public class ProductoVista extends JDialogGenerico {
 		getPanelFormulario().add(lblTipo);
 
 		tfTipoProducto = new JtextFieldGenerico();
-		tfTipoProducto.setBounds(162, 74, 343, 25);
+		tfTipoProducto.setBounds(143, 74, 343, 25);
 		getPanelFormulario().add(tfTipoProducto);
 
 		// Label y TextField Descripción
@@ -68,7 +69,7 @@ public class ProductoVista extends JDialogGenerico {
 		getPanelFormulario().add(lblDescripcion);
 
 		tfDescripcion = new JtextFieldGenerico();
-		tfDescripcion.setBounds(162, 118, 343, 25);
+		tfDescripcion.setBounds(143, 118, 343, 25);
 		getPanelFormulario().add(tfDescripcion);
 
 		JLabelGenerico lblEstado = new JLabelGenerico((String) null);
