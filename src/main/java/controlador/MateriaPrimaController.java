@@ -200,4 +200,22 @@ public class MateriaPrimaController implements InterfaceABM {
 		this.vista.getTfStockActual().setText("");
 		this.vista.getTfUnidadMedida().setText("");
 	}
+	
+	@Override
+	@SuppressWarnings("unchecked")
+	public void imprimirReporte() {
+		List<MateriaPrimaModelo> datosReporte = (this.materiasPrimas != null && !this.materiasPrimas.isEmpty())
+				? this.materiasPrimas
+				: (List<MateriaPrimaModelo>) dao.buscarPorFiltro("");
+
+		java.util.Map<String, Object> parametros = new java.util.HashMap<>();
+		parametros.put("USUARIO_ACTUAL", "AidaEscurra");
+
+		util.GeneradorReporte<MateriaPrimaModelo> generador = new util.GeneradorReporte<>();
+		generador.generarReporte(datosReporte, parametros, "ReporteMateriasPrimas");
+
+		if (generador.ventanaReporte != null) {
+			generador.ventanaReporte.setVisible(true);
+		}
+	}
 }

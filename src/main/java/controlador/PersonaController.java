@@ -4,7 +4,9 @@ import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.time.LocalDate;
 import java.time.LocalTime;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import javax.swing.JOptionPane;
 
@@ -13,6 +15,7 @@ import interfaces.InterfaceABM;
 import modelo.PersonaModelo;
 import tablas.ModeloTablaPersona;
 import util.FechaUtil;
+import util.GeneradorReporte;
 import vista.PersonaVista;
 
 public class PersonaController implements InterfaceABM {
@@ -254,4 +257,21 @@ public class PersonaController implements InterfaceABM {
 		cargarTabla(vista.getTfBuscador().getText());
 	}
 
+	@Override
+	public void imprimirReporte() {
+		List<PersonaModelo> datosReporte = (this.personas != null && !this.personas.isEmpty())
+				? this.personas
+				: dao.buscarPorFiltro("");
+
+		java.util.Map<String, Object> parametros = new java.util.HashMap<>();
+		parametros.put("USUARIO_ACTUAL", "AidaEscurra");
+
+		util.GeneradorReporte<PersonaModelo> generador = new util.GeneradorReporte<>();
+		generador.generarReporte(datosReporte, parametros, "ReportePersonas");
+
+		if (generador.ventanaReporte != null) {
+			generador.ventanaReporte.setVisible(true);
+		}
+	}
+	
 }

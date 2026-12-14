@@ -24,6 +24,7 @@ public class JDialogGenerico extends JDialog implements ActionListener {
 	private JButtonABM btnCancelar;
 	private JtextFieldGenerico tfBuscador;
 	private InterfaceABM interfaceABM;
+	private JButtonABM btnReporte;
 
 	public void setInterfaceABM(InterfaceABM interfaceABM) {
 		this.interfaceABM = interfaceABM;
@@ -62,6 +63,12 @@ public class JDialogGenerico extends JDialog implements ActionListener {
 		btnCancelar.setText("Cancelar");
 		btnCancelar.setBounds(430, 10, 95, 80);
 		getContentPane().add(btnCancelar);
+		
+		btnReporte = new JButtonABM();
+		btnReporte.setToolTipText("Generar reporte");
+		btnReporte.setText("Reporte");
+		btnReporte.setBounds(535, 10, 95, 48);
+		getContentPane().add(btnReporte);
 
 		panelFormulario = new JPanel();
 		panelFormulario.setBorder(new LineBorder(new Color(0, 0, 0), 1, true));
@@ -97,6 +104,7 @@ public class JDialogGenerico extends JDialog implements ActionListener {
 		btnCancelar.addActionListener(this);
 		tfBuscador.setActionCommand("Buscar");
 		tfBuscador.addActionListener(this);
+		btnReporte.addActionListener(this);
 	}
 
 	@Override
@@ -120,6 +128,9 @@ public class JDialogGenerico extends JDialog implements ActionListener {
 		case "Buscar":
 			interfaceABM.buscar();
 			break;
+		case "Reporte":
+		    interfaceABM.imprimirReporte();
+		    break;
 		}
 	}
 
@@ -161,5 +172,10 @@ public class JDialogGenerico extends JDialog implements ActionListener {
 
 	public InterfaceABM getInterfaceABM() {
 		return interfaceABM;
+	}
+	
+	
+	public JButtonABM getBtnReporte() {
+	    return btnReporte;
 	}
 }

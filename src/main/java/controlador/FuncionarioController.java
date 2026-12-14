@@ -202,4 +202,21 @@ public class FuncionarioController implements InterfaceABM {
 		this.vista.getChEstado().setSelected(true);
 		this.vista.getCbPersona().setSelectedIndex(-1);
 	}
+	@Override
+	@SuppressWarnings("unchecked")
+	public void imprimirReporte() {
+		List<FuncionarioModelo> datosReporte = (this.funcionarios != null && !this.funcionarios.isEmpty())
+				? this.funcionarios
+				: (List<FuncionarioModelo>) dao.buscarPorFiltro("");
+
+		java.util.Map<String, Object> parametros = new java.util.HashMap<>();
+		parametros.put("USUARIO_ACTUAL", "AidaEscurra");
+
+		util.GeneradorReporte<FuncionarioModelo> generador = new util.GeneradorReporte<>();
+		generador.generarReporte(datosReporte, parametros, "ReporteFuncionarios");
+
+		if (generador.ventanaReporte != null) {
+			generador.ventanaReporte.setVisible(true);
+		}
+	}
 }

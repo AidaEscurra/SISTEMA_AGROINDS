@@ -217,4 +217,22 @@ public class DetalleProduccionController implements InterfaceABM {
 			this.vista.getCbMateriaPrima().setSelectedIndex(-1);
 		}
 	}
+	
+	@Override
+	@SuppressWarnings("unchecked")
+	public void imprimirReporte() {
+		List<DetalleProduccionModelo> datosReporte = (this.detalles != null && !this.detalles.isEmpty())
+				? this.detalles
+				: (List<DetalleProduccionModelo>) dao.buscarPorFiltro("");
+
+		java.util.Map<String, Object> parametros = new java.util.HashMap<>();
+		parametros.put("USUARIO_ACTUAL", "AidaEscurra");
+
+		util.GeneradorReporte<DetalleProduccionModelo> generador = new util.GeneradorReporte<>();
+		generador.generarReporte(datosReporte, parametros, "ReporteDetalleProduccion");
+
+		if (generador.ventanaReporte != null) {
+			generador.ventanaReporte.setVisible(true);
+		}
+	}
 }

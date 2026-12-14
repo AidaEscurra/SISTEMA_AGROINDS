@@ -177,4 +177,39 @@ public class ProductoController implements InterfaceABM {
 		this.vista.getTfDescripcion().setText("");
 		this.vista.getChEstado().setSelected(true);
 	}
+	
+	@Override
+	@SuppressWarnings("unchecked")
+	public void imprimirReporte() {
+		try {
+			List<ProductoModelo> datosReporte = (this.productos != null && !this.productos.isEmpty())
+					? this.productos
+					: (List<ProductoModelo>) dao.buscarPorFiltro("");
+
+			java.util.Map<String, Object> parametros = new java.util.HashMap<>();
+			parametros.put("USUARIO_ACTUAL", "AidaEscurra");
+
+			util.GeneradorReporte<ProductoModelo> generador = new util.GeneradorReporte<>();
+			generador.generarReporte(datosReporte, parametros, "ReporteProductos");
+
+			if (generador.ventanaReporte != null) {
+				generador.ventanaReporte.setVisible(true);
+			} else {
+				JOptionPane.showMessageDialog(
+						vista,
+						"No se pudo abrir la ventana del reporte de productos. Verifica que exista ReporteProductos.jrxml.",
+						"Aviso",
+						JOptionPane.WARNING_MESSAGE
+				);
+			}
+		} catch (Exception ex) {
+			ex.printStackTrace();
+			JOptionPane.showMessageDialog(
+					vista,
+					"Error al generar el reporte de productos: " + ex.getMessage(),
+					"Error",
+					JOptionPane.ERROR_MESSAGE
+			);
+		}
+	}
 }

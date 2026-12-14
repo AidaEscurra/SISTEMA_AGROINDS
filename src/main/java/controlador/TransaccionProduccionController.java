@@ -226,7 +226,7 @@ public class TransaccionProduccionController implements InterfaceFuncionario, In
 		vista.getLblTotalInsumos().setText("Items Insumos: " + detallesProduccion.size());
 	}
 
-	private void guardarTransaccion() {
+	private void guardarTransaccion1() {
 		if (funcionarioSeleccionado == null) {
 			JOptionPane.showMessageDialog(vista, "Debe seleccionar un funcionario responsable.", "Atención",
 					JOptionPane.WARNING_MESSAGE);
@@ -306,4 +306,110 @@ public class TransaccionProduccionController implements InterfaceFuncionario, In
 
 	}
 
+	
+	private void guardarTransaccion() {
+		if (funcionarioSeleccionado == null) {
+			JOptionPane.showMessageDialog(vista, "Debe seleccionar un funcionario responsable.", "Atención",
+					JOptionPane.WARNING_MESSAGE);
+			return;
+		}
+
+		if (productoSeleccionado == null) {
+			JOptionPane.showMessageDialog(vista, "Debe seleccionar el producto a fabricar.", "Atención",
+					JOptionPane.WARNING_MESSAGE);
+			return;
+		}
+
+		String textoCantProd = vista.getTfCantidadProducida().getText().trim();
+		if (textoCantProd.isEmpty()) {
+			JOptionPane.showMessageDialog(vista, "Ingrese la cantidad a fabricar del producto.", "Atención",
+					JOptionPane.WARNING_MESSAGE);
+			return;
+		}
+
+		if (detallesProduccion.isEmpty()) {
+			JOptionPane.showMessageDialog(vista, "Debe agregar al menos una materia prima al detalle.", "Atención",
+					JOptionPane.WARNING_MESSAGE);
+			return;
+		}
+
+		try {
+			Double cantidadProducida = Double.parseDouble(textoCantProd);
+			if (cantidadProducida <= 0) {
+				JOptionPane.showMessageDialog(vista, "La cantidad a fabricar debe ser mayor a cero.", "Atención",
+						JOptionPane.WARNING_MESSAGE);
+				return;
+			}
+
+			// Opciones explícitas al guardar
+			Object[] opciones = { "Solo Guardar", "Guardar e Imprimir", "Cancelar" };
+			int seleccion = JOptionPane.showOptionDialog(
+					vista,
+					"¿Cómo desea proceder con este registro de producción?",
+					"Confirmar Registro",
+					JOptionPane.YES_NO_CANCEL_OPTION,
+					JOptionPane.QUESTION_MESSAGE,
+					null,
+					opciones,
+					opciones[0]
+			);
+
+			if (seleccion == 2 || seleccion == JOptionPane.CLOSED_OPTION) {
+				return;
+			}
+
+			boolean imprimirComprobante = (seleccion == 1);
+
+			// Guardar datos antes de limpiar el formulario
+			List<DetalleProduccionModelo> detallesComprobante = new ArrayList<>(detallesProduccion);
+			String fechaTexto = vista.getTfFecha().getText();
+			String funcionarioTexto = vista.getTfNombreFuncionario().getText();
+			String productoTexto = vista.getTfProducto().getText();
+			String cantidadTexto = vista.getTfCantidadProducida().getText().trim();
+
+			ProduccionModelo produccion = new ProduccionModelo();
+			produccion.setFechaProduccion(LocalDate.now());
+			produccion.setFuncionario(funcionarioSeleccionado);
+			produccion.setProducto(productoSeleccionado);
+			produccion.setCantidadProducida(cantidadProducida);
+
+			for (DetalleProduccionModelo det : detallesComprobante) {
+				produccion.agregarDetalle(det);
+			}
+
+			// Transacción atómica en base de datos
+			produccionDAO.guardarTransaccional(produccion);
+
+			if (imprimirComprobante) {
+				java.util.Map<String, Object> parametros = new java.util.HashMap<>();
+				parametros.put("CODIGO_PRODUCCION", produccion.getIdProduccion());
+				parametros.put("FECHA", fechaTexto);
+				parametros.put("FUNCIONARIO", funcionarioTexto);
+				parametros.put("PRODUCTO", productoTexto);
+				parametros.put("CANTIDAD_FABRICAR", cantidadTexto);
+
+				util.GeneradorReporte<DetalleProduccionModelo> generador = new util.GeneradorReporte<>();
+				generador.generarReporte(detallesComprobante, parametros, "ComprobanteProduccion");
+
+				if (generador.ventanaReporte != null) {
+					generador.ventanaReporte.setVisible(true);
+				}
+			} else {
+				JOptionPane.showMessageDialog(
+						vista,
+						"¡Producción registrada exitosamente!\nStock de materia prima actualizado.",
+						"Éxito",
+						JOptionPane.INFORMATION_MESSAGE
+				);
+			}
+
+			limpiarFormulario();
+
+		} catch (NumberFormatException e) {
+			JOptionPane.showMessageDialog(vista, "La cantidad a fabricar debe ser un valor numérico.", "Error",
+					JOptionPane.ERROR_MESSAGE);
+		} catch (Exception e) {
+			JOptionPane.showMessageDialog(vista, e.getMessage(), "Error en la Transacción", JOptionPane.ERROR_MESSAGE);
+		}
+	}
 }

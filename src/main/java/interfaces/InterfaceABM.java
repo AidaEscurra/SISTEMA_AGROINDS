@@ -8,5 +8,8 @@ public interface InterfaceABM {
 	public void eliminar();
 	public void cancelar();
 	public void buscar();
+	
+	default void imprimirReporte() {
+	}
 
 }

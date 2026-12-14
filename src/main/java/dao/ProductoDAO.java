@@ -35,10 +35,27 @@ public class ProductoDAO {
 		Session session = HibernateUtil.getSessionFactory().openSession();
 		List<ProductoModelo> lista = new ArrayList<>();
 		try {
-			String hql = "SELECT p FROM ProductoModelo p " + "WHERE LOWER(p.nombreProducto) LIKE :filtro "
-					+ "OR LOWER(p.tipoProducto) LIKE :filtro " + "OR LOWER(p.descripcion) LIKE :filtro";
+			String texto = (filtro != null) ? filtro.trim() : "";
+			Long idBuscado = null;
+			if (!texto.isEmpty()) {
+				try {
+					idBuscado = Long.parseLong(texto);
+				} catch (NumberFormatException ignored) {
+					idBuscado = null;
+				}
+			}
+
+			String hql = "SELECT p FROM ProductoModelo p "
+					+ "WHERE LOWER(p.nombreProducto) LIKE :filtro "
+					+ "OR LOWER(p.tipoProducto) LIKE :filtro "
+					+ "OR LOWER(p.descripcion) LIKE :filtro "
+					+ (idBuscado != null ? "OR p.idProducto = :id " : "");
+
 			Query<ProductoModelo> query = session.createQuery(hql, ProductoModelo.class);
-			query.setParameter("filtro", "%" + filtro.toLowerCase().trim() + "%");
+			query.setParameter("filtro", "%" + texto.toLowerCase() + "%");
+			if (idBuscado != null) {
+				query.setParameter("id", idBuscado);
+			}
 			lista = query.getResultList();
 		} catch (Exception e) {
 			e.printStackTrace();
