@@ -3,7 +3,9 @@ package controlador;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.time.LocalDate;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import javax.swing.JOptionPane;
 
@@ -13,6 +15,7 @@ import interfaces.InterfaceABM;
 import modelo.FuncionarioModelo;
 import modelo.PersonaModelo;
 import tablas.ModeloTablaFuncionario;
+import util.GeneradorReporte;
 import vista.FuncionarioVista;
 
 public class FuncionarioController implements InterfaceABM {
@@ -29,11 +32,11 @@ public class FuncionarioController implements InterfaceABM {
 		this.vista = vista;
 		this.vista.setInterfaceABM(this);
 		this.dao = new FuncionarioDAO();
-		this.personaDao = new PersonaDAO(); // Instanciamos el DAO de Persona
+		this.personaDao = new PersonaDAO();
 		this.tabla = new ModeloTablaFuncionario();
 		this.vista.getTabla().setModel(tabla);
 
-		cargarComboPersona(); // Cargar la lista en el JComboBox
+		cargarComboPersona();
 		estadoInicial();
 		cargarTabla("");
 		setAcciones();
@@ -202,6 +205,7 @@ public class FuncionarioController implements InterfaceABM {
 		this.vista.getChEstado().setSelected(true);
 		this.vista.getCbPersona().setSelectedIndex(-1);
 	}
+
 	@Override
 	@SuppressWarnings("unchecked")
 	public void imprimirReporte() {
@@ -209,14 +213,10 @@ public class FuncionarioController implements InterfaceABM {
 				? this.funcionarios
 				: (List<FuncionarioModelo>) dao.buscarPorFiltro("");
 
-		java.util.Map<String, Object> parametros = new java.util.HashMap<>();
+		Map<String, Object> parametros = new HashMap<>();
 		parametros.put("USUARIO_ACTUAL", "AidaEscurra");
 
-		util.GeneradorReporte<FuncionarioModelo> generador = new util.GeneradorReporte<>();
+		GeneradorReporte<FuncionarioModelo> generador = new GeneradorReporte<>();
 		generador.generarReporte(datosReporte, parametros, "ReporteFuncionarios");
-
-		if (generador.ventanaReporte != null) {
-			generador.ventanaReporte.setVisible(true);
-		}
 	}
 }

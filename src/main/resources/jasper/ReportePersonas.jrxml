@@ -1,169 +1,212 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports"
-              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-              xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd"
-              name="ReportePersonas" pageWidth="842" pageHeight="595" orientation="Landscape"
-              columnWidth="802" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20"
-              whenNoDataType="AllSectionsNoDetail">
-
-    <parameter name="USUARIO_ACTUAL" class="java.lang.String">
-        <defaultValueExpression><![CDATA["AidaEscurra"]]></defaultValueExpression>
-    </parameter>
-
-    <queryString><![CDATA[]]></queryString>
-
-    <field name="id" class="java.lang.Integer"/>
-    <field name="nombre" class="java.lang.String"/>
-    <field name="apellido" class="java.lang.String"/>
-    <field name="documento" class="java.lang.String"/>
-    <field name="telefono" class="java.lang.String"/>
-    <field name="correo" class="java.lang.String"/>
-    <field name="direccion" class="java.lang.String"/>
-    <field name="fechaNacimiento" class="java.time.LocalDate"/>
-    <field name="fechaRegistro" class="java.time.LocalDate"/>
-
-    <title>
-        <band height="90" splitType="Stretch">
-            <rectangle>
-                <reportElement mode="Opaque" x="0" y="0" width="802" height="4" backcolor="#1B5E20"/>
-                <graphicElement><pen lineWidth="0.0"/></graphicElement>
-            </rectangle>
-            <staticText>
-                <reportElement x="0" y="10" width="540" height="24" forecolor="#1B5E20"/>
-                <textElement><font size="16" isBold="true"/></textElement>
-                <text><![CDATA[AGROINDS - Gestión Agroindustrial]]></text>
-            </staticText>
-            <staticText>
-                <reportElement x="0" y="34" width="540" height="22" forecolor="#111827"/>
-                <textElement><font size="14" isBold="true"/></textElement>
-                <text><![CDATA[REPORTE DE PERSONAS REGISTRADAS]]></text>
-            </staticText>
-            <staticText>
-                <reportElement x="0" y="56" width="540" height="18" forecolor="#4B5563"/>
-                <textElement><font size="10"/></textElement>
-                <text><![CDATA[Listado general de personas del sistema]]></text>
-            </staticText>
-            <textField>
-                <reportElement x="582" y="12" width="220" height="16" forecolor="#374151"/>
-                <textElement textAlignment="Right"><font size="9"/></textElement>
-                <textFieldExpression><![CDATA["Fecha: " + new java.text.SimpleDateFormat("dd/MM/yyyy HH:mm").format(new java.util.Date())]]></textFieldExpression>
-            </textField>
-            <textField>
-                <reportElement x="582" y="30" width="220" height="16" forecolor="#374151"/>
-                <textElement textAlignment="Right"><font size="9"/></textElement>
-                <textFieldExpression><![CDATA["Usuario: " + $P{USUARIO_ACTUAL}]]></textFieldExpression>
-            </textField>
-            <line>
-                <reportElement x="0" y="80" width="802" height="1" forecolor="#1B5E20"/>
-            </line>
-        </band>
-    </title>
-
-    <columnHeader>
-        <band height="26" splitType="Stretch">
-            <rectangle>
-                <reportElement mode="Opaque" x="0" y="0" width="802" height="26" backcolor="#1B5E20"/>
-                <graphicElement><pen lineWidth="0.0"/></graphicElement>
-            </rectangle>
-            <staticText>
-                <reportElement x="4" y="0" width="50" height="26" forecolor="#FFFFFF"/>
-                <textElement verticalAlignment="Middle"><font size="8" isBold="true"/></textElement>
-                <text><![CDATA[Código]]></text>
-            </staticText>
-            <staticText>
-                <reportElement x="54" y="0" width="160" height="26" forecolor="#FFFFFF"/>
-                <textElement verticalAlignment="Middle"><font size="8" isBold="true"/></textElement>
-                <text><![CDATA[Nombre y Apellido]]></text>
-            </staticText>
-            <staticText>
-                <reportElement x="214" y="0" width="95" height="26" forecolor="#FFFFFF"/>
-                <textElement verticalAlignment="Middle"><font size="8" isBold="true"/></textElement>
-                <text><![CDATA[Documento]]></text>
-            </staticText>
-            <staticText>
-                <reportElement x="309" y="0" width="95" height="26" forecolor="#FFFFFF"/>
-                <textElement verticalAlignment="Middle"><font size="8" isBold="true"/></textElement>
-                <text><![CDATA[Teléfono]]></text>
-            </staticText>
-            <staticText>
-                <reportElement x="404" y="0" width="150" height="26" forecolor="#FFFFFF"/>
-                <textElement verticalAlignment="Middle"><font size="8" isBold="true"/></textElement>
-                <text><![CDATA[Correo]]></text>
-            </staticText>
-            <staticText>
-                <reportElement x="554" y="0" width="158" height="26" forecolor="#FFFFFF"/>
-                <textElement verticalAlignment="Middle"><font size="8" isBold="true"/></textElement>
-                <text><![CDATA[Dirección]]></text>
-            </staticText>
-            <staticText>
-                <reportElement x="712" y="0" width="90" height="26" forecolor="#FFFFFF"/>
-                <textElement verticalAlignment="Middle"><font size="8" isBold="true"/></textElement>
-                <text><![CDATA[Fec. Nac.]]></text>
-            </staticText>
-        </band>
-    </columnHeader>
-
-    <detail>
-        <band height="22" splitType="Stretch">
-            <rectangle>
-                <reportElement mode="Opaque" x="0" y="0" width="802" height="22" backcolor="#F3F6F4">
-                    <printWhenExpression><![CDATA[$V{REPORT_COUNT} % 2 == 0]]></printWhenExpression>
-                </reportElement>
-                <graphicElement><pen lineWidth="0.0"/></graphicElement>
-            </rectangle>
-            <textField isBlankWhenNull="true">
-                <reportElement x="4" y="0" width="50" height="22"/>
-                <textElement verticalAlignment="Middle"><font size="8"/></textElement>
-                <textFieldExpression><![CDATA[$F{id}]]></textFieldExpression>
-            </textField>
-            <textField isBlankWhenNull="true">
-                <reportElement x="54" y="0" width="160" height="22"/>
-                <textElement verticalAlignment="Middle"><font size="8"/></textElement>
-                <textFieldExpression><![CDATA[($F{nombre} != null ? $F{nombre} : "") + " " + ($F{apellido} != null ? $F{apellido} : "")]]></textFieldExpression>
-            </textField>
-            <textField isBlankWhenNull="true">
-                <reportElement x="214" y="0" width="95" height="22"/>
-                <textElement verticalAlignment="Middle"><font size="8"/></textElement>
-                <textFieldExpression><![CDATA[$F{documento}]]></textFieldExpression>
-            </textField>
-            <textField isBlankWhenNull="true">
-                <reportElement x="309" y="0" width="95" height="22"/>
-                <textElement verticalAlignment="Middle"><font size="8"/></textElement>
-                <textFieldExpression><![CDATA[$F{telefono}]]></textFieldExpression>
-            </textField>
-            <textField isBlankWhenNull="true">
-                <reportElement x="404" y="0" width="150" height="22"/>
-                <textElement verticalAlignment="Middle"><font size="8"/></textElement>
-                <textFieldExpression><![CDATA[$F{correo}]]></textFieldExpression>
-            </textField>
-            <textField isBlankWhenNull="true">
-                <reportElement x="554" y="0" width="158" height="22"/>
-                <textElement verticalAlignment="Middle"><font size="8"/></textElement>
-                <textFieldExpression><![CDATA[$F{direccion}]]></textFieldExpression>
-            </textField>
-            <textField isBlankWhenNull="true">
-                <reportElement x="712" y="0" width="90" height="22"/>
-                <textElement verticalAlignment="Middle"><font size="8"/></textElement>
-                <textFieldExpression><![CDATA[$F{fechaNacimiento} != null ? $F{fechaNacimiento}.format(java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy")) : ""]]></textFieldExpression>
-            </textField>
-            <line>
-                <reportElement x="0" y="21" width="802" height="1" forecolor="#D1D5DB"/>
-            </line>
-        </band>
-    </detail>
-
-    <pageFooter>
-        <band height="24" splitType="Stretch">
-            <textField>
-                <reportElement x="0" y="4" width="200" height="16" forecolor="#4B5563"/>
-                <textElement><font size="9"/></textElement>
-                <textFieldExpression><![CDATA["Página " + $V{PAGE_NUMBER}]]></textFieldExpression>
-            </textField>
-            <textField>
-                <reportElement x="300" y="4" width="202" height="16" forecolor="#4B5563"/>
-                <textElement textAlignment="Center"><font size="9"/></textElement>
-                <textFieldExpression><![CDATA["Total de Registros: " + $V{REPORT_COUNT}]]></textFieldExpression>
-            </textField>
-        </band>
-    </pageFooter>
+<!-- Created with Jaspersoft Studio version 6.21.5.final using JasperReports Library version 6.21.5-74d586df47b25dbd05bd0957999819196e59934a  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="ReportePersonas" pageWidth="842" pageHeight="595" orientation="Landscape" whenNoDataType="AllSectionsNoDetail" columnWidth="802" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="0350f00f-2dac-4019-a23b-0a945c85a336">
+	<parameter name="USUARIO_ACTUAL" class="java.lang.String">
+		<defaultValueExpression><![CDATA["AidaEscurra"]]></defaultValueExpression>
+	</parameter>
+	<queryString>
+		<![CDATA[]]>
+	</queryString>
+	<field name="id" class="java.lang.Integer"/>
+	<field name="nombre" class="java.lang.String"/>
+	<field name="apellido" class="java.lang.String"/>
+	<field name="documento" class="java.lang.String"/>
+	<field name="telefono" class="java.lang.String"/>
+	<field name="correo" class="java.lang.String"/>
+	<field name="direccion" class="java.lang.String"/>
+	<field name="fechaNacimiento" class="java.time.LocalDate"/>
+	<field name="fechaRegistro" class="java.time.LocalDate"/>
+	<title>
+		<band height="90" splitType="Stretch">
+			<rectangle>
+				<reportElement mode="Opaque" x="0" y="0" width="802" height="4" backcolor="#1B5E20" uuid="d670de97-67d2-4e14-8cb1-1a00099970d2"/>
+				<graphicElement>
+					<pen lineWidth="0.0"/>
+				</graphicElement>
+			</rectangle>
+			<staticText>
+				<reportElement x="0" y="10" width="540" height="24" forecolor="#1B5E20" uuid="8b7bed3e-335d-43e3-a716-d1d095d7f37e"/>
+				<textElement>
+					<font size="16" isBold="true"/>
+				</textElement>
+				<text><![CDATA[AGROINDS - Gestión Agroindustrial]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="34" width="540" height="22" forecolor="#111827" uuid="9be6a60b-2d7b-4fd8-9045-3c3cd64da0d2"/>
+				<textElement>
+					<font size="14" isBold="true"/>
+				</textElement>
+				<text><![CDATA[REPORTE DE PERSONAS REGISTRADAS]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="56" width="540" height="18" forecolor="#4B5563" uuid="27354f2b-9b21-4533-abe0-12ac60c4b0ab"/>
+				<textElement>
+					<font size="10"/>
+				</textElement>
+				<text><![CDATA[Listado general de personas del sistema]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="582" y="12" width="220" height="16" forecolor="#374151" uuid="7320b1c7-14a4-48c7-bf4c-d3156260a5a3"/>
+				<textElement textAlignment="Right">
+					<font size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Fecha: " + new java.text.SimpleDateFormat("dd/MM/yyyy HH:mm").format(new java.util.Date())]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="582" y="30" width="220" height="16" forecolor="#374151" uuid="d8768281-f451-4d74-a61c-a7e43dda7968"/>
+				<textElement textAlignment="Right">
+					<font size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Usuario: " + $P{USUARIO_ACTUAL}]]></textFieldExpression>
+			</textField>
+			<line>
+				<reportElement x="0" y="80" width="802" height="1" forecolor="#1B5E20" uuid="e37b076c-da9e-4347-a26e-2daa5fed4125"/>
+			</line>
+			<image>
+				<reportElement x="320" y="10" width="65" height="62" uuid="43e55d3f-0efb-4b15-9c05-4d43de488329"/>
+				<imageExpression><![CDATA["C:/Users/escur/OneDrive/Desktop/TrabajoDeSistema/com.agroinds.repository/src/main/resources/iconos/logoAgroIns.png"]]></imageExpression>
+			</image>
+		</band>
+	</title>
+	<columnHeader>
+		<band height="26" splitType="Stretch">
+			<rectangle>
+				<reportElement mode="Opaque" x="0" y="0" width="802" height="26" backcolor="#1B5E20" uuid="bfbdb6e2-4206-42ef-9bde-bed8906efa96"/>
+				<graphicElement>
+					<pen lineWidth="0.0"/>
+				</graphicElement>
+			</rectangle>
+			<staticText>
+				<reportElement x="4" y="0" width="50" height="26" forecolor="#FFFFFF" uuid="0e89741b-27b0-46e1-bfdf-48d6d9cd3788"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Código]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="54" y="0" width="160" height="26" forecolor="#FFFFFF" uuid="ea7607e6-7393-4619-9167-cdfeb658bae8"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Nombre y Apellido]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="214" y="0" width="95" height="26" forecolor="#FFFFFF" uuid="4f079061-4c4c-470d-ba65-a88150dc4565"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Documento]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="309" y="0" width="95" height="26" forecolor="#FFFFFF" uuid="b58633ed-bb4b-41d4-ae44-611a9e1a7787"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Teléfono]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="404" y="0" width="150" height="26" forecolor="#FFFFFF" uuid="450e4843-3dc4-4da9-9c55-b98e76318982"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Correo]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="554" y="0" width="158" height="26" forecolor="#FFFFFF" uuid="99b0e053-001e-4184-aa83-5433722ffe7b"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Dirección]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="712" y="0" width="90" height="26" forecolor="#FFFFFF" uuid="2498acbe-27ab-4cc2-9fea-0dfcbdb9673c"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Fec. Nac.]]></text>
+			</staticText>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="22" splitType="Stretch">
+			<rectangle>
+				<reportElement mode="Opaque" x="0" y="0" width="802" height="22" backcolor="#F3F6F4" uuid="d933b337-0e92-464c-a064-5b4f1d38c719">
+					<printWhenExpression><![CDATA[$V{REPORT_COUNT} % 2 == 0]]></printWhenExpression>
+				</reportElement>
+				<graphicElement>
+					<pen lineWidth="0.0"/>
+				</graphicElement>
+			</rectangle>
+			<textField isBlankWhenNull="true">
+				<reportElement x="4" y="0" width="50" height="22" uuid="c516915a-79b0-4c7e-9847-ed1839a9dc67"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{id}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="54" y="0" width="160" height="22" uuid="466d393c-1bae-4b3d-8b25-53bd12b0a02a"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[($F{nombre} != null ? $F{nombre} : "") + " " + ($F{apellido} != null ? $F{apellido} : "")]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="214" y="0" width="95" height="22" uuid="985bf7f5-1ba3-4c55-adf5-74366af755c1"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{documento}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="309" y="0" width="95" height="22" uuid="3857c02d-2dd4-4dea-8005-0f79c74110c5"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{telefono}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="404" y="0" width="150" height="22" uuid="fb9d0bda-1fac-48ae-b717-c26585fa7861"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{correo}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="554" y="0" width="158" height="22" uuid="95b7a23f-1127-486b-8219-b45e29a4f5b6"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{direccion}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="712" y="0" width="90" height="22" uuid="e13a5a57-87f1-4cde-9813-d6278016c3c6"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{fechaNacimiento} != null ? $F{fechaNacimiento}.format(java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy")) : ""]]></textFieldExpression>
+			</textField>
+			<line>
+				<reportElement x="0" y="21" width="802" height="1" forecolor="#D1D5DB" uuid="f18804f8-0e93-419e-a020-a90886a5cdec"/>
+			</line>
+		</band>
+	</detail>
+	<pageFooter>
+		<band height="24" splitType="Stretch">
+			<textField>
+				<reportElement x="0" y="4" width="200" height="16" forecolor="#4B5563" uuid="5869ba6a-dd74-472d-bc36-21df1532ad0d"/>
+				<textElement>
+					<font size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Página " + $V{PAGE_NUMBER}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="300" y="4" width="202" height="16" forecolor="#4B5563" uuid="566c9e17-0959-47cd-841f-c09c33e46852"/>
+				<textElement textAlignment="Center">
+					<font size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Total de Registros: " + $V{REPORT_COUNT}]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageFooter>
 </jasperReport>

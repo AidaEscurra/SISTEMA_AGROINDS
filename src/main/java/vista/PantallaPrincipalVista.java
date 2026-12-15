@@ -12,12 +12,14 @@ import java.util.List;
 import java.util.Map;
 
 import javax.swing.BorderFactory;
+import javax.swing.ImageIcon;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JMenu;
 import javax.swing.JMenuBar;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
+import javax.swing.JTextArea;
 import javax.swing.SwingConstants;
 
 import componentes.JButtonAccesoDirecto;
@@ -199,8 +201,9 @@ public class PantallaPrincipalVista extends JFrame {
 		panelPersonalizado.add(btnFuncionario);
 
 		btnProductos = new JButtonAccesoDirecto();
+		btnProductos.setIcon(new ImageIcon("C:\\Users\\escur\\OneDrive\\Desktop\\TrabajoDeSistema\\com.agroinds.repository\\src\\main\\resources\\iconos\\productos1.png"));
 		btnProductos.setText("Productos");
-		btnProductos.setBounds(35, 505, 155, 145);
+		btnProductos.setBounds(35, 508, 155, 159);
 		panelPersonalizado.add(btnProductos);
 
 		configurarEventos();
@@ -281,9 +284,6 @@ public class PantallaPrincipalVista extends JFrame {
 
 				GeneradorReporte<ProduccionModelo> gen = new GeneradorReporte<>();
 				gen.generarReporte(lista, params, "ReporteProduccion");
-				if (gen.ventanaReporte != null) {
-					gen.ventanaReporte.setVisible(true);
-				}
 			}
 		});
 
@@ -306,9 +306,6 @@ public class PantallaPrincipalVista extends JFrame {
 
 				GeneradorReporte<DetalleProduccionModelo> gen = new GeneradorReporte<>();
 				gen.generarReporte(lista, params, "ReporteDetalleProduccion");
-				if (gen.ventanaReporte != null) {
-					gen.ventanaReporte.setVisible(true);
-				}
 			}
 		});
 
@@ -316,9 +313,28 @@ public class PantallaPrincipalVista extends JFrame {
 		mAcercaDe.addActionListener(new ActionListener() {
 			@Override
 			public void actionPerformed(ActionEvent e) {
+				JTextArea areaInfo = new JTextArea(
+						"AGROINDS — Sistema de Gestión Agroindustrial\n"
+						+ "Java Swing + Hibernate + PostgreSQL + JasperReports\n\n"
+						+ "¿De qué se encarga y para qué sirve?\n"
+						+ "Se encarga de administrar el registro de personas, funcionarios, materias primas "
+						+ "y productos, gestionar las transacciones de producción con actualización de stock "
+						+ "y detalle de insumos utilizados, y generar reportes generales, por rango de fechas "
+						+ "y comprobantes de producción.\n\n"
+						+ "Si tiene alguna duda sobre el funcionamiento del sistema, le recomendamos "
+						+ "consultar el Manual de Usuario."
+				);
+				areaInfo.setEditable(false);
+				areaInfo.setOpaque(false);
+				areaInfo.setLineWrap(true);
+				areaInfo.setWrapStyleWord(true);
+				areaInfo.setFont(new Font("Segoe UI", Font.PLAIN, 13));
+				areaInfo.setColumns(44);
+				areaInfo.setRows(10);
+
 				JOptionPane.showMessageDialog(
 						PantallaPrincipalVista.this,
-						"AGROINDS — Sistema de Gestión Agroindustrial\nJava Swing + Hibernate + PostgreSQL + JasperReports",
+						areaInfo,
 						"Acerca del Sistema",
 						JOptionPane.INFORMATION_MESSAGE
 				);

@@ -5,7 +5,9 @@ import java.awt.event.ActionListener;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
@@ -20,9 +22,10 @@ import interfaces.InterfaceProducto;
 import modelo.DetalleProduccionModelo;
 import modelo.FuncionarioModelo;
 import modelo.MateriaPrimaModelo;
+import modelo.ProduccionModelo;
 import modelo.ProductoModelo;
 import util.FechaUtil;
-import modelo.ProduccionModelo;
+import util.GeneradorReporte;
 import vista.BuscadorFuncionarioVista;
 import vista.BuscadorMateriaPrimaVista;
 import vista.BuscadorProductoVista;
@@ -75,7 +78,6 @@ public class TransaccionProduccionController implements InterfaceFuncionario, In
 
 		detallesProduccion = new ArrayList<DetalleProduccionModelo>();
 		vista.getTable().setModel(modeloTabla);
-
 	}
 
 	private void setUpEvents() {
@@ -197,20 +199,17 @@ public class TransaccionProduccionController implements InterfaceFuncionario, In
 				return;
 			}
 
-			// Crear el objeto detalle
 			DetalleProduccionModelo detalle = new DetalleProduccionModelo();
 			detalle.setMateriaPrima(materiaPrimaSeleccionada);
 			detalle.setCantidadUtilizada(cantidad);
 
 			detallesProduccion.add(detalle);
 
-			// Agregar la fila visual
 			modeloTabla.addRow(new Object[] { materiaPrimaSeleccionada.getIdMateriaPrima(),
 					materiaPrimaSeleccionada.getNombre(), cantidad, materiaPrimaSeleccionada.getUnidadMedida() });
 
 			actualizarTotalInsumos();
 
-			// Limpiar campos del insumo
 			materiaPrimaSeleccionada = null;
 			vista.getTfCodigoMateriaPrima().setText("");
 			vista.getTfMateriaPrima().setText("");
@@ -224,65 +223,6 @@ public class TransaccionProduccionController implements InterfaceFuncionario, In
 
 	private void actualizarTotalInsumos() {
 		vista.getLblTotalInsumos().setText("Items Insumos: " + detallesProduccion.size());
-	}
-
-	private void guardarTransaccion1() {
-		if (funcionarioSeleccionado == null) {
-			JOptionPane.showMessageDialog(vista, "Debe seleccionar un funcionario responsable.", "Atención",
-					JOptionPane.WARNING_MESSAGE);
-			return;
-		}
-
-		if (productoSeleccionado == null) {
-			JOptionPane.showMessageDialog(vista, "Debe seleccionar el producto a fabricar.", "Atención",
-					JOptionPane.WARNING_MESSAGE);
-			return;
-		}
-
-		String textoCantProd = vista.getTfCantidadProducida().getText().trim();
-		if (textoCantProd.isEmpty()) {
-			JOptionPane.showMessageDialog(vista, "Ingrese la cantidad a fabricar del producto.", "Atención",
-					JOptionPane.WARNING_MESSAGE);
-			return;
-		}
-
-		if (detallesProduccion.isEmpty()) {
-			JOptionPane.showMessageDialog(vista, "Debe agregar al menos una materia prima al detalle.", "Atención",
-					JOptionPane.WARNING_MESSAGE);
-			return;
-		}
-
-		try {
-			Double cantidadProducida = Double.parseDouble(textoCantProd);
-
-			// Armar Cabecera de Producción
-			ProduccionModelo produccion = new ProduccionModelo();
-			produccion.setFechaProduccion(LocalDate.now());
-			produccion.setFuncionario(funcionarioSeleccionado);
-			produccion.setProducto(productoSeleccionado);
-			produccion.setCantidadProducida(cantidadProducida);
-
-			// Vincular detalles bidireccionalmente
-			for (DetalleProduccionModelo det : detallesProduccion) {
-				produccion.agregarDetalle(det);
-			}
-
-			// Ejecutar Transacción Atómica en Base de Datos (Materia Prima Stock - /
-			// Producción +)
-			produccionDAO.guardarTransaccional(produccion);
-
-			JOptionPane.showMessageDialog(vista,
-					"¡Producción registrada exitosamente!\nStock de materia prima actualizado.", "Éxito",
-					JOptionPane.INFORMATION_MESSAGE);
-			limpiarFormulario();
-
-		} catch (NumberFormatException e) {
-			JOptionPane.showMessageDialog(vista, "La cantidad a fabricar debe ser un valor numérico.", "Error",
-					JOptionPane.ERROR_MESSAGE);
-		} catch (Exception e) {
-			// Captura rollback y mensajes de validación (ej. Stock insuficiente)
-			JOptionPane.showMessageDialog(vista, e.getMessage(), "Error en la Transacción", JOptionPane.ERROR_MESSAGE);
-		}
 	}
 
 	private void limpiarFormulario() {
@@ -303,10 +243,8 @@ public class TransaccionProduccionController implements InterfaceFuncionario, In
 
 		modeloTabla.setRowCount(0);
 		actualizarTotalInsumos();
-
 	}
 
-	
 	private void guardarTransaccion() {
 		if (funcionarioSeleccionado == null) {
 			JOptionPane.showMessageDialog(vista, "Debe seleccionar un funcionario responsable.", "Atención",
@@ -341,7 +279,6 @@ public class TransaccionProduccionController implements InterfaceFuncionario, In
 				return;
 			}
 
-			// Opciones explícitas al guardar
 			Object[] opciones = { "Solo Guardar", "Guardar e Imprimir", "Cancelar" };
 			int seleccion = JOptionPane.showOptionDialog(
 					vista,
@@ -360,7 +297,6 @@ public class TransaccionProduccionController implements InterfaceFuncionario, In
 
 			boolean imprimirComprobante = (seleccion == 1);
 
-			// Guardar datos antes de limpiar el formulario
 			List<DetalleProduccionModelo> detallesComprobante = new ArrayList<>(detallesProduccion);
 			String fechaTexto = vista.getTfFecha().getText();
 			String funcionarioTexto = vista.getTfNombreFuncionario().getText();
@@ -377,23 +313,18 @@ public class TransaccionProduccionController implements InterfaceFuncionario, In
 				produccion.agregarDetalle(det);
 			}
 
-			// Transacción atómica en base de datos
 			produccionDAO.guardarTransaccional(produccion);
 
 			if (imprimirComprobante) {
-				java.util.Map<String, Object> parametros = new java.util.HashMap<>();
+				Map<String, Object> parametros = new HashMap<>();
 				parametros.put("CODIGO_PRODUCCION", produccion.getIdProduccion());
 				parametros.put("FECHA", fechaTexto);
 				parametros.put("FUNCIONARIO", funcionarioTexto);
 				parametros.put("PRODUCTO", productoTexto);
 				parametros.put("CANTIDAD_FABRICAR", cantidadTexto);
 
-				util.GeneradorReporte<DetalleProduccionModelo> generador = new util.GeneradorReporte<>();
+				GeneradorReporte<DetalleProduccionModelo> generador = new GeneradorReporte<>();
 				generador.generarReporte(detallesComprobante, parametros, "ComprobanteProduccion");
-
-				if (generador.ventanaReporte != null) {
-					generador.ventanaReporte.setVisible(true);
-				}
 			} else {
 				JOptionPane.showMessageDialog(
 						vista,

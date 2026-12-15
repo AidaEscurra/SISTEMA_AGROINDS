@@ -2,7 +2,9 @@ package controlador;
 
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import javax.swing.JOptionPane;
 
@@ -10,6 +12,7 @@ import dao.MateriaPrimaDAO;
 import interfaces.InterfaceABM;
 import modelo.MateriaPrimaModelo;
 import tablas.ModeloTablaMateriaPrima;
+import util.GeneradorReporte;
 import vista.MateriaPrimaVista;
 
 public class MateriaPrimaController implements InterfaceABM {
@@ -45,23 +48,18 @@ public class MateriaPrimaController implements InterfaceABM {
 
 	@SuppressWarnings("unchecked")
 	private void cargarTabla(String filtro) {
-		// Asignar a la lista de materias primas
 		materiasPrimas = (List<MateriaPrimaModelo>) dao.buscarPorFiltro(filtro);
 		tabla.setLista(materiasPrimas);
 	}
 
 	private void estadoInicial() {
-		// Botones
 		this.vista.getBtnNuevo().setEnabled(true);
 		this.vista.getBtnEditar().setEnabled(false);
 		this.vista.getBtnEliminar().setEnabled(false);
 		this.vista.getBtnCancelar().setEnabled(true);
 		this.vista.getBtnGuardar().setEnabled(false);
 
-		// Campos de texto (Habilitación)
 		habilarCampos(false);
-
-		// Limpieza de campos
 		limpiarCampos();
 		materiaPrima = null;
 	}
@@ -85,16 +83,13 @@ public class MateriaPrimaController implements InterfaceABM {
 		if (fila < 0)
 			return;
 
-		// Obtener la entidad seleccionada desde la lista
 		materiaPrima = materiasPrimas.get(fila);
 
-		// Cargar datos en la vista
 		this.vista.getTfNombre().setText(materiaPrima.getNombre());
 		this.vista.getTfDescripcion().setText(materiaPrima.getDescripcion());
 		this.vista.getTfStockActual().setText(String.valueOf(materiaPrima.getStockActual()));
 		this.vista.getTfUnidadMedida().setText(materiaPrima.getUnidadMedida());
 
-		// Botones
 		this.vista.getBtnNuevo().setEnabled(false);
 		this.vista.getBtnEditar().setEnabled(true);
 		this.vista.getBtnEliminar().setEnabled(true);
@@ -113,7 +108,6 @@ public class MateriaPrimaController implements InterfaceABM {
 
 	@Override
 	public void guardar() {
-		// Validaciones de campos requeridos
 		if (this.vista.getTfNombre().getText().trim().isEmpty()) {
 			JOptionPane.showMessageDialog(null, "El nombre de la materia prima es obligatorio");
 			return;
@@ -127,7 +121,6 @@ public class MateriaPrimaController implements InterfaceABM {
 			return;
 		}
 
-		// Conversión numérica de stock
 		double stock;
 		try {
 			stock = Double.parseDouble(this.vista.getTfStockActual().getText().trim());
@@ -136,7 +129,6 @@ public class MateriaPrimaController implements InterfaceABM {
 			return;
 		}
 
-		// Asignación de valores a la entidad
 		materiaPrima.setNombre(this.vista.getTfNombre().getText().trim());
 		materiaPrima.setDescripcion(this.vista.getTfDescripcion().getText().trim());
 		materiaPrima.setStockActual(stock);
@@ -200,7 +192,7 @@ public class MateriaPrimaController implements InterfaceABM {
 		this.vista.getTfStockActual().setText("");
 		this.vista.getTfUnidadMedida().setText("");
 	}
-	
+
 	@Override
 	@SuppressWarnings("unchecked")
 	public void imprimirReporte() {
@@ -208,14 +200,10 @@ public class MateriaPrimaController implements InterfaceABM {
 				? this.materiasPrimas
 				: (List<MateriaPrimaModelo>) dao.buscarPorFiltro("");
 
-		java.util.Map<String, Object> parametros = new java.util.HashMap<>();
+		Map<String, Object> parametros = new HashMap<>();
 		parametros.put("USUARIO_ACTUAL", "AidaEscurra");
 
-		util.GeneradorReporte<MateriaPrimaModelo> generador = new util.GeneradorReporte<>();
+		GeneradorReporte<MateriaPrimaModelo> generador = new GeneradorReporte<>();
 		generador.generarReporte(datosReporte, parametros, "ReporteMateriasPrimas");
-
-		if (generador.ventanaReporte != null) {
-			generador.ventanaReporte.setVisible(true);
-		}
 	}
 }

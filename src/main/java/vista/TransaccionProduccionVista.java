@@ -212,6 +212,8 @@ public class TransaccionProduccionVista extends JDialog {
 		lblTotalInsumos.setFont(new Font("Arial", Font.BOLD, 28));
 		lblTotalInsumos.setBounds(648, 576, 408, 76);
 		getContentPane().add(lblTotalInsumos);
+		
+		
 	}
 
 	public JTable getTable() {

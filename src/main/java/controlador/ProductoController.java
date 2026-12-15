@@ -2,7 +2,9 @@ package controlador;
 
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import javax.swing.JOptionPane;
 
@@ -10,6 +12,7 @@ import dao.ProductoDAO;
 import interfaces.InterfaceABM;
 import modelo.ProductoModelo;
 import tablas.ModeloTablaProducto;
+import util.GeneradorReporte;
 import vista.ProductoVista;
 
 public class ProductoController implements InterfaceABM {
@@ -177,7 +180,7 @@ public class ProductoController implements InterfaceABM {
 		this.vista.getTfDescripcion().setText("");
 		this.vista.getChEstado().setSelected(true);
 	}
-	
+
 	@Override
 	@SuppressWarnings("unchecked")
 	public void imprimirReporte() {
@@ -186,15 +189,13 @@ public class ProductoController implements InterfaceABM {
 					? this.productos
 					: (List<ProductoModelo>) dao.buscarPorFiltro("");
 
-			java.util.Map<String, Object> parametros = new java.util.HashMap<>();
+			Map<String, Object> parametros = new HashMap<>();
 			parametros.put("USUARIO_ACTUAL", "AidaEscurra");
 
-			util.GeneradorReporte<ProductoModelo> generador = new util.GeneradorReporte<>();
+			GeneradorReporte<ProductoModelo> generador = new GeneradorReporte<>();
 			generador.generarReporte(datosReporte, parametros, "ReporteProductos");
 
-			if (generador.ventanaReporte != null) {
-				generador.ventanaReporte.setVisible(true);
-			} else {
+			if (generador.ventanaReporte == null) {
 				JOptionPane.showMessageDialog(
 						vista,
 						"No se pudo abrir la ventana del reporte de productos. Verifica que exista ReporteProductos.jrxml.",

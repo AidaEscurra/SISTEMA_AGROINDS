@@ -5,6 +5,7 @@ import modelo.MateriaPrimaModelo;
 import modelo.ProduccionModelo;
 import util.HibernateUtil;
 
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -61,6 +62,28 @@ public class ProduccionDAO {
 		}
 		return lista;
 	}
+	
+	public List<ProduccionModelo> buscarPorRangoFechas(LocalDate fechaDesde, LocalDate fechaHasta) {
+		Session session = HibernateUtil.getSessionFactory().openSession();
+		List<ProduccionModelo> lista = new ArrayList<>();
+		try {
+			String hql = "SELECT DISTINCT p FROM ProduccionModelo p "
+					+ "JOIN FETCH p.funcionario f "
+					+ "JOIN FETCH p.producto pr "
+					+ "JOIN FETCH f.persona pe "
+					+ "WHERE p.fechaProduccion BETWEEN :fechaDesde AND :fechaHasta "
+					+ "ORDER BY p.fechaProduccion ASC, p.idProduccion ASC";
+			Query<ProduccionModelo> query = session.createQuery(hql, ProduccionModelo.class);
+			query.setParameter("fechaDesde", fechaDesde);
+			query.setParameter("fechaHasta", fechaHasta);
+			lista = query.getResultList();
+		} catch (Exception e) {
+			e.printStackTrace();
+		} finally {
+			session.close();
+		}
+		return lista;
+	}
 
 	// MÉTODO TRANSACCIONAL PARA PROCESAR PRODUCCIÓN Y REBAJAR STOCK
 	public void guardarTransaccional(ProduccionModelo produccion) throws Exception {
@@ -97,4 +120,5 @@ public class ProduccionDAO {
 			throw e;
 		}
 	}
+
 }

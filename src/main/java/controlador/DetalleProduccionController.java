@@ -2,7 +2,9 @@ package controlador;
 
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import javax.swing.JOptionPane;
 
@@ -14,6 +16,7 @@ import modelo.DetalleProduccionModelo;
 import modelo.MateriaPrimaModelo;
 import modelo.ProduccionModelo;
 import tablas.ModeloTablaDetalleProduccion;
+import util.GeneradorReporte;
 import vista.DetalleProduccionVista;
 
 public class DetalleProduccionController implements InterfaceABM {
@@ -217,7 +220,7 @@ public class DetalleProduccionController implements InterfaceABM {
 			this.vista.getCbMateriaPrima().setSelectedIndex(-1);
 		}
 	}
-	
+
 	@Override
 	@SuppressWarnings("unchecked")
 	public void imprimirReporte() {
@@ -225,14 +228,10 @@ public class DetalleProduccionController implements InterfaceABM {
 				? this.detalles
 				: (List<DetalleProduccionModelo>) dao.buscarPorFiltro("");
 
-		java.util.Map<String, Object> parametros = new java.util.HashMap<>();
+		Map<String, Object> parametros = new HashMap<>();
 		parametros.put("USUARIO_ACTUAL", "AidaEscurra");
 
-		util.GeneradorReporte<DetalleProduccionModelo> generador = new util.GeneradorReporte<>();
+		GeneradorReporte<DetalleProduccionModelo> generador = new GeneradorReporte<>();
 		generador.generarReporte(datosReporte, parametros, "ReporteDetalleProduccion");
-
-		if (generador.ventanaReporte != null) {
-			generador.ventanaReporte.setVisible(true);
-		}
 	}
 }
